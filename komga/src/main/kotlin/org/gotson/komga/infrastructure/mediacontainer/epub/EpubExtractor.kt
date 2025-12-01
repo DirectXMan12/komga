@@ -166,7 +166,7 @@ class EpubExtractor(
     // Only keep unique image path for each page. KCC sometimes generates HTML pages with 5 times the same image.
     val imagesPath = pagesWithImages.map { it.distinct() }.flatten()
     if (imagesPath.size != pageCount) {
-      logger.info { "Epub Divina detection failed: book has ${imagesPath.size} detected images, but $pageCount total pages" }
+      logger.info { "Epub Divina detection failed: book has ${imagesPath.size} detected images (${pagesWithImages.size} image pages), but $pageCount total pages" }
       return emptyList()
     }
 
